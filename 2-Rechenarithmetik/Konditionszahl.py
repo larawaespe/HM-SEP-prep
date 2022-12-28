@@ -1,0 +1,37 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+
+def f(x): return x**2 * np.sin(x)
+# Ableitung von f(x)
+def fDev(x): return x**2*np.cos(x) + 2*x*np.sin(x)
+
+
+def Konditionszah(x):
+    return (np.abs(fDev(x)) * x) / np.abs(f(x))
+
+
+# Relativer Fehler
+# |(f(x)-f(x0))/f(x0)| = K(x0)*|(x-x0)/x0|
+#
+# Aus |(f(x)-f(x0))/f(x0)| <= 0.1 folgt
+#
+# |x-x0| <= 0.1/K(x0)*x0
+x0 = np.pi / 3
+abweichung = 0.1
+xExakt = np.abs(f(x0))
+absoluterFehler = abweichung / Konditionszah(x0)*x0
+print("absoluterFehler ", absoluterFehler)
+
+# Konditionszahl gegen null Konvergieren lassen
+print('Konditionszahl', [Konditionszah(10**-n) for n in range(1, 6)])
+
+# Konditionszahl halblogarithmisch ausgeben
+x = np.arange(-2*np.pi, 3*np.pi, 10**-4)
+y = Konditionszah(x)
+
+plt.semilogy(x, y)
+plt.xlabel('x')
+plt.ylabel('K(x)')
+plt.grid()
+plt.show()
