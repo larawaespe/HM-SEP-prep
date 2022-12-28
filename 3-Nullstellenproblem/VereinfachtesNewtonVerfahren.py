@@ -18,7 +18,8 @@ err = 1+tol
 
 
 # Newton-vereinfacht
-while err > tol:
+# while err > tol:
+while i < 10:
     x1 = x0 - f(x0)/fDev
     err = np.abs(x1-x0)
     x0 = x1
