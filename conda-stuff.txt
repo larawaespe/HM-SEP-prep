@@ -1,0 +1,5 @@
+
+conda env create -f hm.yml
+conda activate hm
+conda env update -f hm.yml --prune
+

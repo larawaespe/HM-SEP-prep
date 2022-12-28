@@ -1,0 +1,12 @@
+name: hm
+channels:
+- conda-forge
+- defaults
+dependencies:
+- autopep8
+- python=3.9.12
+- pip
+- ipykernel
+- numpy
+- matplotlib
+
