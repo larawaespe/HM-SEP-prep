@@ -43,10 +43,10 @@ def calculate_a_posteriori(Dinvers, L, R, xn, xnalt):
     return BNorm / (1-BNorm) * xNorm
 
 
-A = np.array([[4, -1, 1], [-2, 5, 1], [1, -2, 5]])
-b = np.array([5, 11, 12])
+A = np.array([[4, -1, 1], [-2, 5, 1], [1, -2, 5]]) # Ersetzten
+b = np.array([5, 11, 12]) # Ersetzten
 x0 = np.zeros(b.shape)
-tol = 1e-4
+tol = 1e-4 # Ersetzten
 [x, apriori, counter] = Jacobi(A, b, x0, tol)
 print("--------------------")
 print("apriori anzahl schritte bis Fehler <= tol: ", apriori)
@@ -57,3 +57,4 @@ print("x: ", x)
 print("x rounded with tol: ", np.matrix.round(x, 4))
 print("solution exact: ", np.linalg.solve(A, b))
 print("total error: ", np.linalg.norm(np.linalg.solve(A, b) - x, np.inf))
+print("falls Löung nicht korrrekt Diagonaldominanz prüfen, falls nicht vorhanden konvergiert Jacobi nicht")
