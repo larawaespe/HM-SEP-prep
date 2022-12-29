@@ -4,7 +4,6 @@ import sympy as sy
 
 def elimination(row, col, A, b):
     factor = A[col, row]/A[row, row]
-    L = A
     A[col, row:] = A[col, row:] - factor*A[row, row:]
     b[col] = b[col] - factor*b[row]
     print("Gaus Zeilen A Elimination mit Faktor ", row +
