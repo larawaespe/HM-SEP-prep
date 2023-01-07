@@ -7,6 +7,7 @@ A = np.array([[4, - 1,  0,  0,  0,  0],
               [0,  0, - 1,  4, - 1,  0],
               [0,  0,  0, - 1,  4, - 1],
               [0,  0,  0,  0, - 1,  4]], dtype=np.float64)
+print(np.linalg.norm(A, np.inf))
 b = np.array([4, 0, 0, 0, 0, 4], dtype=np.float64)
 
 
@@ -19,7 +20,7 @@ def jacobi(A, b, x0, tol):
     n2 = 0
     dimension = A.shape[0]
     while (calcDevation(A, xn, xPrev, "jacobi") > tol or n == 0):
-        # for i in range(11): #switch to loop
+        # for i in range(11):  # switch to loop
         xPrev = np.copy(xn)
         for i in range(0, dimension):
             sumRow = 0.0

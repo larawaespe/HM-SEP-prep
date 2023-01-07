@@ -1,4 +1,5 @@
 import numpy as np
+import matplotlib.pyplot as plt
 
 # Berechnung grösster Eigenwert und dazugehöriger Eigenvektor
 
@@ -7,14 +8,22 @@ def vectorialiteration(A):
     x = np.zeros(A.shape[0])
     eigenwert = 0
     xplus1 = np.eye(A.shape[0], 1)
-    while np.linalg.norm(xplus1-x) > 1e-4:
+    # error = np.zeros([40, 1]) falls abs error
+    # xplus1 = np.array([[1], [0]]) # startwert
+    # while np.linalg.norm(xplus1-x) > 1e-4:
+    for i in range(0, 40):  # switch to loop
         x = xplus1
         xplus1 = A@x / np.linalg.norm(A@x)
-        eigenwert = x.T @ x/x.T@x
+        eigenwert = x.T @ A @ x/(x.T@x)
+        # error[i] = np.abs(1-D[0, 0]) falls abs error
+    # plt.semilogy(error)
+    # plt.grid()
+    # plt.show()
     return xplus1, eigenwert
 
 
-A = np.array([[1, 1, 0], [3, -1, 2], [2, -1, 3]])
+A = np.array([[13, -4], [30, -9]])
+# D = np.array([[3, 0], [0, 1]])  # Eigenwerte für Fehler berechnung
 v, h = vectorialiteration(A)
 print("Grösstereigenwert: ", h)
 print("Dazugehöriger Eigenvektor:\n", v)

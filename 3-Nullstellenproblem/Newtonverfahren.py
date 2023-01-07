@@ -5,7 +5,8 @@ import numpy as np
 tol = 1e-7
 x0 = 2
 x = Symbol('x')
-y = np.e**(x**2) + x**(-3) - 10  # Ersetzten
+# Wenn Schnittpunkt von 2 Funktionen dann f1-f2 für y
+y = np.e**(x) - (sqrt(x)+2)  # Ersetzten
 yDeviate = y.diff(x)
 print("Abgeleitete Funktion: ", yDeviate)
 fDev = lambdify(x, yDeviate, 'numpy')
@@ -19,7 +20,7 @@ err = 1+tol
 
 # Newton
 while err > tol:
-#while i < 10:
+    # while i < 10:
     x1 = x0 - f(x0)/fDev(x0)
     err = np.abs(x1-x0)
     x0 = x1

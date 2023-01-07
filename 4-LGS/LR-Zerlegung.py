@@ -29,33 +29,44 @@ def swapRows(row, col, A, b, P, L, rowSwapped):
 
 
 def vorwärtsEinsetzen(L, P, b):
+    #e = sy.Symbol('e')
     b = P@b
     n = np.shape(L)[0]
     y = np.zeros(n)
+    #y = np.array([e, 0, 0])
+    #y[0] = 0
     for row in np.arange(0, n):
-        y[row] = (b[row] - np.dot(L[row, 0:row], y[0:row]))/L[row, row]
+        y[row] = (b[row] - L[row, 0:row] @ y[0:row])/L[row, row]
     print("y: ", y)
     return y
 
 
 def rückwärtseinsetzen(R, y):
+    #e = sy.Symbol('e')
     n = np.shape(R)[0]
     x = np.zeros(n)
+    #x = np.array([0, 0, e])
+    #x[2] = 0
     for row in np.arange(n-1, -1, -1):
-        x[row] = (y[row] - np.dot(R[row, row+1:], x[row+1:]))/R[row, row]
+        x[row] = (y[row] - R[row, row+1:] @ x[row+1:])/R[row, row]
     return x
 
 
 def LR_Zerlegung(A, b):
+
     A = np.copy(A)  # necessary to prevent changes in the original matrix A_in
-    A = A.astype('float64')  # change to float
+    A = A.astype('float64')  # change to float auskommentiern wenn symbols
     b = np.copy(b)  # necessary to prevent changes in the original matrix b_in
-    b = b.astype('float64')  # change to float
+    b = b.astype('float64')  # change to float auskommentiern wenn symbols
     rowSwapped = 0
 
     n = np.shape(A)[0]
-    L = np.zeros((n, n))
+    L = np.zeros((n, n), dtype=np.float64)
     P = np.eye(n)
+    # L = np.array([[e, 0, 0],  # Ersetzten
+    #              [0, 0, 0],
+    #              [0, 0, 0]])
+    # L[0][0] = 0  # Ersetzten
 
     if n != np.shape(A)[1]:
         raise Exception('Matrix is not square')
@@ -73,6 +84,12 @@ def LR_Zerlegung(A, b):
 Aorg = np.array([[3, 9, 12, 12], [-2, -5, 7, 2],
                 [6, 12, 18, 6], [3, 7, 38, 14]])
 borg = np.array([51, 2, 54, 79])
+#e = sy.Symbol('e')
+# Aorg = np.array([[1, 1, 1],
+#                 [2, 2+e, 5],
+#                 [4, 6, 8]])
+#borg = np.array([e, 0, 0])
+#borg[0] = 1
 
 [R, b, L, P, x] = LR_Zerlegung(Aorg, borg)
 print("R = ", R)
@@ -84,3 +101,17 @@ print("P * A = ", P@Aorg)
 print("L * R = ", L@R)
 print("Solution:")
 print("x = ", x)
+
+# print('auf2')
+# e = 2**(-52)
+# L = np.array([[1, 0, 0], [2, 1, 0], [4, 2/e, 1]])
+# R = np.array([[1, 1, 1], [0, e, 3], [0, 0, 4-6/e]])
+# b = np.array([1, 0, 0])
+# y = np.linalg.solve(L, b)
+# print('y', y)
+# print('x', np.linalg.solve(R, y))
+
+# print('auf3')
+# A = np.array([[1, 1, 1], [2, 2+e, 5], [4, 6, 8]])
+# print(np.linalg.solve(A, b))
+# Bei A wird 2 + eps gerechnet und das gibt wieder 2 -> es passiert eine Auslöschung

@@ -1,5 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
+from sympy import *
 
 
 def f(x): return x**2 * np.sin(x)
@@ -11,7 +12,17 @@ def Konditionszah(x):
     return (np.abs(fDev(x)) * x) / np.abs(f(x))
 
 
+def showCond():
+    x = Symbol('x')
+    ff = x**2 * sin(x)
+    fDevv = ff.diff(x)
+    cond = fDevv*x/ff
+    print("Konditionszahl")
+    print(simplify(cond))
+
+
 # Relativer Fehler
+# Näherungsweise
 # |(f(x)-f(x0))/f(x0)| = K(x0)*|(x-x0)/x0|
 #
 # Aus |(f(x)-f(x0))/f(x0)| <= 0.1 folgt
