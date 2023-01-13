@@ -6,7 +6,7 @@ def eps(basis, stellenMantisse):
           basis/2*basis**(-stellenMantisse))
 
 
-eps(2, 5)
+eps(10, 16)
 eps(16, 2)
 
 
@@ -23,3 +23,13 @@ def qmin(basis, stellenMantisse, emin):
 
 
 qmin(2, 5, -7)
+
+# evtl nur für Dual/binär syystem möglich
+
+
+def anzVersEps(basis, stellenm, mvorz, stellene):
+    print("Anz verschiederener EPS:",
+          (basis**(stellenm-1+mvorz))*(basis**(stellene+1)-1)+1)
+
+
+anzVersEps(2, 15, 1, 5)

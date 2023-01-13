@@ -9,7 +9,7 @@ def fDev(x): return x**2*np.cos(x) + 2*x*np.sin(x)
 
 
 def Konditionszah(x):
-    return (np.abs(fDev(x)) * x) / np.abs(f(x))
+    return (np.abs(fDev(x)) * np.abs(x)) / np.abs(f(x))
 
 
 def showCond():
@@ -41,7 +41,18 @@ print('Konditionszahl', [Konditionszah(10**-n) for n in range(1, 6)])
 x = np.arange(-2*np.pi, 3*np.pi, 10**-4)
 y = Konditionszah(x)
 
+plt.title('halblogrithmische Darstellung der Konditionszahl')
 plt.semilogy(x, y)
+plt.xlabel('x')
+plt.ylabel('K(x)')
+plt.grid()
+plt.show()
+
+# Konditionszahl nicht halblogarithmisch ausgeben
+x = np.arange(-5, 5, 0.1)
+y = Konditionszah(x)
+plt.title('normale Darstellung der Konditionszahl')
+plt.plot(x, y)
 plt.xlabel('x')
 plt.ylabel('K(x)')
 plt.grid()
