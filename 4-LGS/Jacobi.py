@@ -1,24 +1,29 @@
 import numpy as np
+import sympy as sy
 
 
 def Jacobi(A, b, x0, tol):
     D = np.diag(np.diag(A))
     L = np.tril(A, -1)
     R = np.triu(A, 1)
-    Dinvers = np.linalg.inv(D)
-    print("L: ", L)
+    Dinvers = np.linalg.inv(D)  # if only numbers are used
+    # Dinvers = sy.Matrix(D).inv() #if symbols are used
     print("D: ", D)
+    print("L: ", L)
     print("R: ", R)
     print("Dinvers: ", Dinvers)
 
-    counter = 1 # Weil bereitss erste Rechnung stattfindet
+    counter = 1  # Weil bereitss erste Rechnung stattfindet
     xnalt = x0
     xn = -Dinvers @ (L + R) @ x0 + Dinvers @ b
     print("Schritt ", counter)
     print("xn: ", xn)
+    apriori = 0  # if symbols are used apriori not possible
+    # if only numbers are used
     apriori = calculate_a_priori(Dinvers, L, R, xnalt, xn, tol)
-    #2*apriori damit sicher nicht endlos schleife 2* ist ein Schätzwert
+    # 2*apriori damit sicher nicht endlos schleife 2* ist ein Schätzwert
     while calculate_a_posteriori(Dinvers, L, R, xnalt, xn) > tol and counter < 2*apriori:
+        # for i in range(0, 2): # if symbols are used
         xnalt = np.copy(xn)
         xn = -Dinvers @ (L + R) @ xn + Dinvers @ b
         counter += 1
@@ -43,10 +48,12 @@ def calculate_a_posteriori(Dinvers, L, R, xn, xnalt):
     return BNorm / (1-BNorm) * xNorm
 
 
-A = np.array([[4, -1, 1], [-2, 5, 1], [1, -2, 5]]) # Ersetzten
-b = np.array([5, 11, 12]) # Ersetzten
+# Achtung diagonalen dürfen nicht 0 sein
+#a = sy.Symbol('a')
+A = np.array([[4, -1, 1], [-2, 5, 1], [1, -2, 5]])  # Ersetzten
+b = np.array([5, 11, 12])  # Ersetzten
 x0 = np.zeros(b.shape)
-tol = 1e-4 # Ersetzten
+tol = 1e-4  # Ersetzten
 [x, apriori, counter] = Jacobi(A, b, x0, tol)
 print("--------------------")
 print("apriori anzahl schritte bis Fehler <= tol: ", apriori)
