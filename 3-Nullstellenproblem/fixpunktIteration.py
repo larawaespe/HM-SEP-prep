@@ -27,6 +27,34 @@ def fixPunktIteration(x0, tol):
         i += 1
 
 
+def isBanachscherfixpunktAndGet():
+    fx = f(np.array([min, max]))
+    F_min = np.min(fx)
+    F_max = np.max(fx)
+    F_deriv_min = np.abs(fDev(min))
+    F_deriv_max = np.abs(fDev(max))
+    F_lipschitz_const = np.max(np.array(F_deriv_min, F_deriv_max))
+
+    print(f"a < 1: {F_lipschitz_const} < 1")
+    if F_lipschitz_const < 1:
+        print("First Condition is True")
+    else:
+        print("First Condition is False")
+    print(f"f(x) > x: {F_min}>{min} and f(y) < y: {F_max}<{max}")
+    if F_min > min and F_max < max:
+        print("Second Condition is True")
+    else:
+        print("Second Condition is False")
+    print("if both conditions are true banascher fixpunkt is true")
+
+    return F_lipschitz_const
+
+
+def aprioriAbschaetzung():
+    x1 = f(x0)
+    return np.log((np.abs(abweichung)*(1-a) / np.abs(x1 - x0))) / np.log(a)
+
+
 # Apirori
 # Graph für Abschätzung wo die Steigung am Grössten ist für die Lipschitz Konstante
 x = np.linspace(min, max, 501)
@@ -36,15 +64,10 @@ plt.ylabel("y-Label")
 plt.grid()
 plt.show()
 
-x0 = 0.5
-x1 = f(x0)
-print("iteration 1: ", x0)
-print("iteration 2: ", x1)
 # Bestimmung der Lipschitz Konstante, Wert einsetzen an dem die Steigung am Grössten ist
-a = fDev(min)
-print("Lipschitz Konstante a : ", a)
-result = np.log((np.abs(abweichung)*(1-a) / np.abs(x1 - x0))) / \
-    np.log(a)  # A Priori Abschätzung
+a = isBanachscherfixpunktAndGet()
+print("\nLipschitz Konstante a : ", a)
+result = aprioriAbschaetzung()
 print("Anzahl Interationen: ", result)
 
 fixPunktIteration(0.5, 0.0001)  # Ersetzen
