@@ -1,18 +1,18 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-min = 0.5  # Ersetzen
-max = 1.5  # Ersetzen
-abweichung = 10**(-7)  # Ersetzen
-x0 = 0.5  # Ersetzen
+min = -0.5  # Ersetzen
+max = 0.5  # Ersetzen
+abweichung = 10**(-9)  # Ersetzen
+x0 = 0  # Ersetzen
 
 
 def f(x):
-    return np.log(np.sqrt(x) + 2)  # Ersetzen
+    return (230*x**4+18*x**3+9*x**2-9) / 221  # Ersetzen
 
 
 def fDev(x):
-    return 1 / (2*x + 4 * np.sqrt(x))  # Ersetzen
+    return 920*x**3/221 + 54*x**2/221 + 18*x/221  # Ersetzen
 
 
 def fixPunktIteration(x0, tol):
@@ -33,7 +33,7 @@ def isBanachscherfixpunktAndGet():
     F_max = np.max(fx)
     F_deriv_min = np.abs(fDev(min))
     F_deriv_max = np.abs(fDev(max))
-    F_lipschitz_const = np.max(np.array(F_deriv_min, F_deriv_max))
+    F_lipschitz_const = np.max(np.array([F_deriv_min, F_deriv_max]))
 
     print(f"a < 1: {F_lipschitz_const} < 1")
     if F_lipschitz_const < 1:
@@ -52,7 +52,7 @@ def isBanachscherfixpunktAndGet():
 
 def aprioriAbschaetzung():
     x1 = f(x0)
-    return np.log((np.abs(abweichung)*(1-a) / np.abs(x1 - x0))) / np.log(a)
+    return np.log((np.abs(abweichung))*(1-a) / np.abs(x1 - x0)) / np.log(a)
 
 
 # Apirori
@@ -70,4 +70,4 @@ print("\nLipschitz Konstante a : ", a)
 result = aprioriAbschaetzung()
 print("Anzahl Interationen: ", result)
 
-fixPunktIteration(0.5, 0.0001)  # Ersetzen
+fixPunktIteration(x0, abweichung)  # Ersetzen
