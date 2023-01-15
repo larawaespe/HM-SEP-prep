@@ -10,6 +10,11 @@ def print_Normen(A):
     print("Infinity-Norm: ", np.linalg.norm(A, np.inf))
 
 
+def print_Konditionszahl(A, norm=np.inf):
+    cond = np.linalg.norm(A, norm) * np.linalg.norm(np.linalg.inv(A), norm)
+    print("Konditionszahl: ", cond)
+
+
 def abschaetzung_fehlerbehateter_Vektor(A, b, b_abweichung, norm=np.inf):
     # Solve LGS
     x = np.linalg.solve(A, b)
@@ -19,9 +24,30 @@ def abschaetzung_fehlerbehateter_Vektor(A, b, b_abweichung, norm=np.inf):
     rel_error = cond * (np.linalg.norm(b-b_abweichung,
                         norm)/np.linalg.norm(b, norm))
     print("Konditionszahl:   ", round(cond, 3))
-    print("Absoluter Fehler: ", round(abs_error, 3))
-    print("Relativer Fehler: ", round(rel_error, 3))
+    print("Absoluter Fehler: ", abs_error)
+    print("Relativer Fehler: ", rel_error)
     return [abs_error, rel_error]
+
+
+def fehler_tatsächlich_Vektor(A, b, b_abweichung, norm=np.inf):
+    # Solve LGS
+    x = np.linalg.solve(A, b)
+    x_fehler = np.linalg.solve(A, b_abweichung)
+    print("tatsächlicher Fehler", np.linalg.norm(
+        x_fehler - x, norm) / np.linalg.norm(x, norm))
+
+
+def abschaetzung_fehlerbehateter_Vektor_max_e(A, b, relativ_fehler_abweichung, norm=np.inf):
+    # Solve LGS
+    x = np.linalg.solve(A, b)
+    cond = np.linalg.norm(A, norm) * np.linalg.norm(np.linalg.inv(A), norm)
+    abs_error_e = relativ_fehler_abweichung / np.linalg.norm(np.linalg.inv(
+        A), norm)
+    rel_error_e = relativ_fehler_abweichung / cond
+    print("Konditionszahl:   ", round(cond, 3))
+    print("Absoluter Fehler e: ", abs_error_e)
+    print("Relativer Fehler e: ", rel_error_e)
+    return [abs_error_e, rel_error_e]
 
 
 def abschaetzung_fehlerbehatete_Matrix_und_Vektor(A, A_abweichung, b, b_abweichung, norm=np.inf):
@@ -40,6 +66,21 @@ def abschaetzung_fehlerbehatete_Matrix_und_Vektor(A, A_abweichung, b, b_abweichu
         return rel_error
 
 
+def abschaetzung_fehlerbehatete_Matrix_und_Vektor_max_e(A, A_abweichung_ganz, b, relativ_fehler_abweichung, norm=np.inf):
+    # Solve LGS
+    x = np.linalg.solve(A, b)
+    cond = np.linalg.norm(A, norm) * np.linalg.norm(np.linalg.inv(A), norm)
+    pre_condition = cond * A_abweichung_ganz
+    if (pre_condition >= 1):
+        print("ERROR: Preconditions not met!")
+    else:
+        rel_error_e = relativ_fehler_abweichung / \
+            (cond/(1-cond * A_abweichung_ganz))-(A_abweichung_ganz)
+        print("Vorbedingung:     ", round(pre_condition, 3))
+        print("Relativer Fehler e: ", rel_error_e)
+        return rel_error
+
+
 """ b = np.array([[4], [6]])
 bDev = np.array([[4], [6 + 0.2]])
 A = np.array([[2, 1], [4, 3]]) """
@@ -48,17 +89,26 @@ A = np.array([[-4, 20, 35, 5],
               [-4, -30, -15, 55],
               [-8, 40, -80, -65],
               [23, -15, 30, 15]], dtype=np.float64)
+A = np.array([[1, 0, 2], [0, 1, 0], [10**-4, 0, 10**-4]], dtype=np.float64)
 
 
 b = np.array([[1], [10], [8], [40]], dtype=np.float64)
+b = np.array([[1], [1], [0]], dtype=np.float64)
+bf = np.array([[1], [1], [1.6665833374997917e-07]], dtype=np.float64)
 
 print_Normen(b)
 print_Normen(A)
+print_Konditionszahl(A)
 
 # A,b aus LGS, Gestörte Matrix b, Norm zur Berechnung (default infinity norm)
 # Der Abs und Rel Fehler beziehen sich auf den Lösungsvektor x
-#[abs_error, rel_error] = abschaetzung_fehlerbehateter_Vektor(A, b, b, np.inf)
+
+abschaetzung_fehlerbehateter_Vektor_max_e(A, b, 0.01, np.inf)
+
+[abs_error, rel_error] = abschaetzung_fehlerbehateter_Vektor(A, b, bf, np.inf)
+fehler_tatsächlich_Vektor(A, b, bf, np.inf)
+abschaetzung_fehlerbehatete_Matrix_und_Vektor_max_e(A, 1e-7, b, 0.01, np.inf)
 
 
-rel_error_with_err_matrix = abschaetzung_fehlerbehatete_Matrix_und_Vektor(
-    A, A, b, b, np.inf)
+# rel_error_with_err_matrix = abschaetzung_fehlerbehatete_Matrix_und_Vektor(
+#    A, A, b, b, np.inf)
