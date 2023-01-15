@@ -37,7 +37,7 @@ def calculate_a_priori(Dinvers, L, R, x0, x1, tol):
     BNorm = np.linalg.norm(B, np.inf)
     xNorm = np.linalg.norm(x1-x0, np.inf)
     print("B anziehender Fixpunkt wenn Bnorm < 1: ", BNorm)
-    return np.abs(np.log(tol * (1-BNorm) / (BNorm * xNorm)))
+    return np.abs(np.log(tol * (1-BNorm) / (xNorm))/np.log(BNorm))
 
 
 def calculate_a_posteriori(Dinvers, L, R, xn, xnalt):
