@@ -20,12 +20,12 @@ def Gauss_Seidel(A, b, x0, tol):
     apriori = calculate_a_priori(DLinvers, R, xnalt, xn, tol)
     # 2*apriori damit sicher nicht endlos schleife 2* ist ein Schätzwert
     while calculate_a_posteriori(DLinvers, R, xnalt, xn) > tol and counter < 2*apriori:
-    #for i in range(0, 5): #switch to loop
+        # for i in range(0, 5): #switch to loop
         xnalt = np.copy(xn)
         xn = -DLinvers @ R @ xn + DLinvers @ b
         counter += 1
         print("Schritt ", counter)
-        #print("Schritt ", i + 1)#switch to loop
+        # print("Schritt ", i + 1)#switch to loop
         print("xn: ", xn)
     return xn, apriori, counter
 
@@ -35,7 +35,7 @@ def calculate_a_priori(DLinvers, R, x0, x1, tol):
     BNorm = np.linalg.norm(B, np.inf)
     xNorm = np.linalg.norm(x1-x0, np.inf)
     print("B anziehender Fixpunkt wenn Bnorm < 1: ", BNorm)
-    return np.abs(np.log(tol * (1-BNorm) / (BNorm * xNorm)))
+    return np.abs(np.log(tol * (1-BNorm) / (xNorm))/np.log(BNorm))
 
 
 def calculate_a_posteriori(DLinvers, R, xn, xnalt):
