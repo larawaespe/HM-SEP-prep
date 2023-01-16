@@ -31,7 +31,8 @@ def determinanteFunktion(A):
 
 
 function = determinanteFunktion(A)
+function = determinanteFunktion(B)
 eig = solve(function, y)
 print("Eigenverktoren", eig)
 print("Supr: ", sum(eig))
-print("det: ", sum(eig))
+print("det: ", factor(expand(prod(eig))))

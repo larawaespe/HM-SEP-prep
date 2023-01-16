@@ -46,7 +46,7 @@ z2Second = second[1] - (second[1][0] / second[0][0]) * second[0]
 print("z2Second", z2Second)
 print("Wenn die 2. Zeile 0,0, x2 bel bestimmbar")
 print("gute Zahl(x2) finden damit * diese Zahl(x1) ganze Zahl gibt: ",
-      -1 * second[0][1]/second[0][0]) <
+      -1 * second[0][1]/second[0][0]) 
 
 print('------------------')
 # [x, A] = lu(AOrig, permute_l=True)
