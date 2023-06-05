@@ -6,8 +6,8 @@ def Jacobi(A, b, x0, tol):
     D = np.diag(np.diag(A))
     L = np.tril(A, -1)
     R = np.triu(A, 1)
-    Dinvers = np.linalg.inv(D)  # if only numbers are used
-    # Dinvers = sy.Matrix(D).inv() #if symbols are used
+    # Dinvers = np.linalg.inv(D)  # if only numbers are used
+    Dinvers = sy.Matrix(D).inv()  # if symbols are used
     print("D: ", D)
     print("L: ", L)
     print("R: ", R)
@@ -15,15 +15,21 @@ def Jacobi(A, b, x0, tol):
 
     counter = 1  # Weil bereitss erste Rechnung stattfindet
     xnalt = x0
+    print((L+R) + x0)
+    print(Dinvers @ b)
     xn = -Dinvers @ (L + R) @ x0 + Dinvers @ b
     print("Schritt ", counter)
     print("xn: ", xn)
+    print("xn as vec", xn[0])
+    print("xn as vec", xn[1])
+    print("xn as vec", xn[2])
+    print("xn as vec", xn[3])
     apriori = 0  # if symbols are used apriori not possible
     # if only numbers are used
-    apriori = calculate_a_priori(Dinvers, L, R, xnalt, xn, tol)
+    #apriori = calculate_a_priori(Dinvers, L, R, xnalt, xn, tol)
     # 2*apriori damit sicher nicht endlos schleife 2* ist ein Schätzwert
-    while calculate_a_posteriori(Dinvers, L, R, xnalt, xn) > tol and counter < 2*apriori:
-        # for i in range(0, 2): # if symbols are used
+    # while calculate_a_posteriori(Dinvers, L, R, xnalt, xn) > tol and counter < 2*apriori:
+    for i in range(0, 1):  # if symbols are used
         xnalt = np.copy(xn)
         xn = -Dinvers @ (L + R) @ xn + Dinvers @ b
         counter += 1
@@ -49,10 +55,11 @@ def calculate_a_posteriori(Dinvers, L, R, xn, xnalt):
 
 
 # Achtung diagonalen dürfen nicht 0 sein
-#a = sy.Symbol('a')
-A = np.array([[4, -1, 1], [-2, 5, 1], [1, -2, 5]])  # Ersetzten
-b = np.array([5, 11, 12])  # Ersetzten
-x0 = np.zeros(b.shape)
+a = sy.Symbol('a')
+A = np.array([[1, a, 0, -a], [a, 1, -a, 0],
+             [0, -a, 1, a], [-a, 0, a, 1]])  # Ersetzten
+b = np.array([2.3, -1.3, 2.7, -1.7])  # Ersetzten
+x0 = np.array([-1, -1, 1, -1])
 tol = 1e-4  # Ersetzten
 [x, apriori, counter] = Jacobi(A, b, x0, tol)
 print("--------------------")

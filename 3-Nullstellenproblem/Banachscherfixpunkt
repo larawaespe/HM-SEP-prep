@@ -9,11 +9,11 @@ x_1_a_posteriori = 1.3341
 
 
 def F(x):
-    return np.log(np.sqrt(x) + 2)
+    return 1/2*2**x
 
 
 def F_deriv(x):
-    return 1/((np.sqrt(x) + 2) * 2 * np.sqrt(x))
+    return np.log(2)*2**(x-1)
 
 
 def check_lipschitz_stetig_kontraktiv(Func, Func_deriv, a, b):
@@ -22,6 +22,7 @@ def check_lipschitz_stetig_kontraktiv(Func, Func_deriv, a, b):
     F_max = np.max(F_x)
     F_deriv_min = np.abs(Func_deriv(a))
     F_deriv_max = np.abs(Func_deriv(b))
+    print(F_deriv_min, F_deriv_max)
     F_lipschitz_const = max(F_deriv_min, F_deriv_max)
 
     print(f"\n\n|F_min - F_max| <= F_lipschitz_const * | a - b|")
@@ -94,3 +95,4 @@ def fixpunkt_berechnen_aposteriori(funktion, x0, genauigkeit_e, alpha):
 #fixpunkt_berechnen_apriori(F, x0_fixpunkt, genauigkeit, F_lipschitz_const)
 #fixpunkt_berechnen_aposteriori(F, x0_fixpunkt, genauigkeit, F_lipschitz_const)
 check_lipschitz_stetig_kontraktiv(F, F_deriv, 0.5, 1.5)
+fixpunkt_berechnen_apriori(F, 1.5, 10**(-8), F_lipschitz_const)

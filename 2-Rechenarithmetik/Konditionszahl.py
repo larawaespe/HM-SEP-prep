@@ -3,9 +3,9 @@ import matplotlib.pyplot as plt
 from sympy import *
 
 
-def f(x): return x**2 * np.sin(x)
+def f(x): return 48*x**2+16*x-12
 # Ableitung von f(x)
-def fDev(x): return x**2*np.cos(x) + 2*x*np.sin(x)
+def fDev(x): return 96*x + 16
 
 
 def Konditionszah(x):
@@ -28,7 +28,7 @@ def showCond():
 # Aus |(f(x)-f(x0))/f(x0)| <= 0.1 folgt
 #
 # |x-x0| <= 0.1/K(x0)*x0
-x0 = np.pi / 3
+x0 = 1.46
 abweichung = 0.1
 xExakt = np.abs(f(x0))
 absoluterFehler = abweichung / Konditionszah(x0)*x0

@@ -17,19 +17,21 @@ Example: A = np.array([[1,2,-1],[4,-2,6],[3,1,0]])
 
 import numpy as np
 import timeit
+import sympy as sy
 
 
 def QR_Zerlegung(A):
-
+    b = sy.Symbol('a')
     A = np.copy(A)  # necessary to prevent changes in the original matrix A_in
-    A = A.astype('float64')  # change to float
+    # A = A.astype('float64')  # change to float
 
     n = np.shape(A)[0]
 
     if n != np.shape(A)[1]:
         raise Exception('Matrix is not square')
 
-    Q = np.eye(n)
+    Q = np.array([[b, 0], [0, 1]])
+    Q[0][0] = 1
     R = A
 
     for row in np.arange(0, n-1):
@@ -41,12 +43,17 @@ def QR_Zerlegung(A):
         else:
             sig = -1
         v = a + sig * length_a * e
+        print("v", v)
         u = 1/np.linalg.norm(v) * v
+        print("u", u)
         H = np.eye(n-row) - 2 * u@u.T
+        print("H", H)
         Qi = np.eye(n)
         Qi[row:, row:] = H
         R = Qi@R
+        print("R", R)
         Q = Q@Qi.T
+        print("Q", Q)
 
     return (Q, R)
 
@@ -62,11 +69,14 @@ def rueckwärtseinsetzen(R, x, currentZeile):
 # b
 
 
-A = np.array([[1, -2, 3], [-5, 4, 1], [2, -1, 3]])
-b = np.array([[1], [9], [5]])
+a = sy.Symbol('a')
+A = np.array([[4, a], [-3, a]])
+b = np.array([[a], [-2]])
+b[0][0] = 1
 [Q, R] = QR_Zerlegung(A)
 print("Q = ", Q)
 print("R = ", R)
+print(Q.T@b)
 
 
 QTb = Q.T@b

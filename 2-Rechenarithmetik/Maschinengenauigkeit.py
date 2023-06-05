@@ -6,8 +6,8 @@ def eps(basis, stellenMantisse):
           basis/2*basis**(-stellenMantisse))
 
 
-eps(10, 16)
-eps(16, 2)
+eps(2, 53)
+eps(16, 14)
 
 
 def qmax(basis, stellenMantisse, emax):

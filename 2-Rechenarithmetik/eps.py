@@ -34,7 +34,8 @@ print("Given eps by the system: ", np.finfo(float).eps)
 
 # Bestimme die Stellenzahl bei gegebener Basis
 print("Stellenzahl Dezimalsystem: ", get_n_from_B_and_eps(get_eps(), 10))
-print("Stellenzahl Dualsystem: ", get_n_from_B_and_eps(get_eps(), 2))
+print("Stellenzahl Dualsystem: ", get_n_from_B_and_eps(
+    get_eps(), 2), " plus 1 (Vorzeichen) -> ", get_n_from_B_and_eps(get_eps(), 2)+1)
 
 # Gröstmögliche Zahl qmax
 print(get_qmax())

@@ -2,7 +2,8 @@ import numpy as np
 import sympy as sy
 
 x = sy.Symbol('x')
-y = sy.exp(x) - (sy.sqrt(x)+2)  # Ersetzten Achtung sympy functions verwenden
+# Ersetzten Achtung sympy functions verwenden
+y = (sy.exp(x) + sy.exp(-x))/2-x-2
 yDeviate = y.diff(x)
 print("Funktion: ", y)
 print("Abgeleitete Funktion: ", yDeviate)

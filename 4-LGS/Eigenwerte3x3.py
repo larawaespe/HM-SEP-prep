@@ -3,9 +3,9 @@ from sympy import *
 
 a = Symbol('a')
 y = Symbol('y')
-A = np.array([[1-y, 0, 0],
-              [2, 3-y, 0],
-              [0, 1, 2-y]])
+A = np.array([[3-y, 0, 0],
+              [1, 3-y, 0],
+              [0, 0, 6-y]])
 B = np.array([[a-y, 1, 0],
               [1, a-y, 2],
               [0, 2, a-y]])
@@ -31,8 +31,11 @@ def determinanteFunktion(A):
 
 
 function = determinanteFunktion(A)
-function = determinanteFunktion(B)
 eig = solve(function, y)
 print("Eigenverktoren", eig)
 print("Supr: ", sum(eig))
 print("det: ", factor(expand(prod(eig))))
+A = np.array([[3, 0, 0],
+              [1, 3, 0],
+              [0, 0, 6]])
+print(A - 6*np.eye(3))
