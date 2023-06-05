@@ -21,5 +21,10 @@ def summierteTrapezregel(f, a, b, n):
     return h * res
 
 
-print("|I - Tf(h)| = ", np.abs(absoluteValue - summierteTrapezregel(f, 20, 5, 5)))
-print("Trapez Tf(h) = ", summierteTrapezregel(f, 20, 5, 5))
+a = 20
+b = 5
+n = 5
+#n = (b-a)/h
+
+print("|I - Tf(h)| = ", np.abs(absoluteValue - summierteTrapezregel(f, a, b, n)))
+print("Trapez Tf(h) = ", summierteTrapezregel(f, a, b, n))

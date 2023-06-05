@@ -20,6 +20,10 @@ def summierteRechtecksregel(f, a, b, n):
         res += f(xi + h / 2.)
     return h * res
 
+a = 20
+b = 5
+n = 5
+#n = (b-a)/h
 
-print("|I - Rf(h)| = ", absoluteValue - summierteRechtecksregel(f, 20, 5, 5))
-print("Rechteck Rf(h) = ", summierteRechtecksregel(f, 20, 5, 5))
+print("|I - Rf(h)| = ", absoluteValue - summierteRechtecksregel(f, a, b, n))
+print("Rechteck Rf(h) = ", summierteRechtecksregel(f, a, b, n))

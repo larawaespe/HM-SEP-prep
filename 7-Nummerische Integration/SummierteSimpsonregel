@@ -22,6 +22,10 @@ def summierteSimpsonregel(f, a, b, n):
     res = res - f(xi)
     return h/3. * res
 
+a = 20
+b = 5
+n = 5
+#n = (b-a)/h
 
-print("|I - Sf(h)| = ", np.abs(absoluteValue - summierteSimpsonregel(f, 20, 5, 5)))
-print("Simpson Sf(h) = ", summierteSimpsonregel(f, 20, 5, 5))
+print("|I - Sf(h)| = ", np.abs(absoluteValue - summierteSimpsonregel(f, a, b, n)))
+print("Simpson Sf(h) = ", summierteSimpsonregel(f, a, b, n))
