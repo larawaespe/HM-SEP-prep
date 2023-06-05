@@ -17,7 +17,7 @@ def max(f, b, a):
     return max
 
 
-def schritteTrapetz(f, b, a, tol):
+def schritteSimpson(f, b, a, tol):
     maxValue = max(f, b, a)
     hSize = abs(sp.solvers.solve((((h**4)*(b-a)*maxValue)/2880) - tol, h)[0])
     print("Gleichung = ", tol, " = ", "h**4/2880 * ", maxValue)
@@ -30,4 +30,4 @@ def schritteTrapetz(f, b, a, tol):
 tol = 10**(-5)
 b = 2  # oben
 a = 1  # unten
-schritteTrapetz(f, b, a, tol)
+schritteSimpson(f, b, a, tol)
