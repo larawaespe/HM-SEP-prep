@@ -6,4 +6,4 @@ f = sp.sin(x + c*t)
 # partielles ableiten
 print(sp.diff(f, t))
 # zwei faches partielles ableiten
-print(sp.diff(sp.diff(f, t), t))
+print(sp.diff(f, t, 2))
