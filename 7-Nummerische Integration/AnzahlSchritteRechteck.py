@@ -9,7 +9,7 @@ def max(f, b, a):
     number_of_step = 1000  # Eventuell anpassen
     step_size = (b-a) / number_of_step
     interval = np.arange(a, b + step_size, step_size)
-    fSecondDeviation = sp.diff(sp.diff(f, x), x)
+    fSecondDeviation = sp.diff(f, x, 2)
     print("Ableitung: 2 Grades", fSecondDeviation)
     fSecondDeviationFuction = sp.lambdify((x), fSecondDeviation)
     max = np.max(abs(fSecondDeviationFuction(interval)))
