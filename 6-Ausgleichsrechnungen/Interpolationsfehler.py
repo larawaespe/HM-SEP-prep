@@ -29,13 +29,24 @@ y = np.array([0.5, 2, 8])
 def f(x): return 2**x
 
 
-y_int = lagrange_int(x, y, 2)
+wert = 2
+y_int = lagrange_int(x, y, wert)
 print(y_int)
 
-print("FehlerAbschätzung:")
+# Fehlerabschätzung
+print("\nFehlerAbschätzung:")
 print("|f(n) - Pn(n)| <= |(x-x0)(x-x1)...(x-xn)| / (n+1)! * max(|f^(n+1)(elipse)|)")
-sp.symbols('x')
-sp.pprint(sp.diff(f(x), x, 1))
+n = 2  # Anzahl der Stützstellen
+k = sp.symbols('k')
+s = 2**k  # gleich wie f(x)
+ableitung = sp.diff(s, k, n+1)
+ableitungNum = sp.lambdify((k), ableitung, 'numpy')
+# jenachdem probleme mit minus desshalb np.abs(x), nicht unbedingt nötig
+max = np.max(abs(ableitungNum(np.abs(x))))
+print("max |f**(n+1)(elipse) = ", max)
+print("FehlerAbschätzung: ", np.abs(np.prod(
+    (wert - x[:]))) / np.math.factorial(n+1) * max)
 
-print("Fehler: ")
-print("|f(n) - Pn(n)| ", np.abs(f(2) - y_int))
+
+print("\nwirklicher Fehler: ")
+print("|f(n) - Pn(n)| ", np.abs(f(wert) - y_int))
