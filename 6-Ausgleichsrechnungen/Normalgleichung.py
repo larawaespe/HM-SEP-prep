@@ -37,6 +37,10 @@ print("cond(A) = ", cond)
 
 
 def E(x): return np.linalg.norm(y - d(x))**2
+def E2(): return np.linalg.norm(y-A@lambaSolve)**2
+def E3(x): return np.sum((y[:]-d(x[:]))**2)
 
 
-print("Fehlerfunktional: ", E(x))
+print("Fehlerfunktional: ||y-f(x)||2**2     = ", E(x))
+print("Fehlerfunktional: ||y-A*lamda||2**2  = ", E2())
+print("Fehlerfunktional: sum(yi - f(xi)**2) = ", E3(x))  # ungenauer
