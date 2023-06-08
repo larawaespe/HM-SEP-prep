@@ -19,9 +19,9 @@ def gedaempftesNwetonVerfahren(Df, f, x0, toleranz):
 def minK(f, x, Df):
     k = 0
     delta = np.linalg.solve(Df(x), -f(x))
-    while (np.linalg.norm(f(x + delta / 2**k)) < np.linalg.norm(f(x))) and k < kmax:
+    while (np.linalg.norm(f(x + delta / 2**k)) >= np.linalg.norm(f(x))) and k < kmax:
         k += 1
-    if ((np.linalg.norm(f(x + delta / 2**k)) < np.linalg.norm(f(x))) and k == kmax):
+    if ((np.linalg.norm(f(x + delta / 2**k)) >= np.linalg.norm(f(x))) and k == kmax):
         k = 0
     return k
 
