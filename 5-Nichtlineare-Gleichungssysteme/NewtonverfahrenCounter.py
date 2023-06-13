@@ -6,6 +6,7 @@ verboseprint = print if verbose else lambda *a, **k: None
 
 x1, x2 = sp.symbols('x1 x2')
 
+# Wenn funktion als x = y+x (usw) definiert zuerst = 0 Stellen
 f1 = 20 - 18 * x1 - 2 * x2**2
 f2 = -4*x2 * (x1 - x2**2)
 f = sp.Matrix([f1, f2])
