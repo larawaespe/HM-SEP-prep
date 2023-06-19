@@ -1,5 +1,4 @@
 import numpy as np
-import sympy as sp
 
 verbose = True
 verboseprint = print if verbose else lambda *a, **k: None
