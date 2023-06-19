@@ -1,3 +1,4 @@
+import sympy as sp
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -39,7 +40,7 @@ plt.plot(xarange, f(xarange), label="Normalgleichung")
 plt.legend()
 plt.show()
 
-
+print(np.max(f(xarange)))
 condR = np.linalg.norm(R, np.inf) * np.linalg.norm(np.linalg.inv(R), np.inf)
 print("cond(R) = ", condR)
 
@@ -48,3 +49,39 @@ def E(x): return np.linalg.norm(y - f(x))**2
 
 
 print("Fehlerfunktional: ", E(x))
+
+
+i = np.where(f(xarange) == max(f(xarange)))
+print("max: ", xarange[i])
+
+x = sp.Symbol('x')
+f = lamdaQR[0] * x**4 + lamdaQR[1] * x**3 + lamdaQR[2] * \
+    x**2 + lamdaQR[3] * x + lamdaQR[4]
+fdiff = sp.diff(f, x)
+print(fdiff)
+
+
+f = sp.lambdify(x, f, "numpy")
+fdiff = sp.lambdify(x, fdiff, "numpy")
+
+xarange = np.arange(500., 5501., 1.)
+
+tol = 1e-3
+err = 1 + tol
+x0 = 4122
+i = 0
+
+while err > tol:
+    # while i < 10:
+    x1 = x0 - f(x0)/fdiff(x0)
+    err = np.abs(x1-x0)
+    x0 = x1
+    print("Iterationen: ", i, "Wert ", x0)
+    i += 1
+
+print("Nullstelle: ", x0)
+plt.title("Aufgabe 1b")
+#plt.plot(xarange, f(xarange), label="Funktion")
+plt.plot(xarange, fdiff(xarange), label="Ableitung")
+plt.legend()
+plt.show()
