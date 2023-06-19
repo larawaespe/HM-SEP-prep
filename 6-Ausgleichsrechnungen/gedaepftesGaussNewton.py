@@ -39,6 +39,8 @@ def gauss_newton_d(g, Dg, lam0, tol, max_iter, pmax, damping):
         if damping == 1:
             while np.linalg.norm(g(lam + delta / 2**p)) >= np.linalg.norm(g(lam)) and p < pmax:
                 p += 1
+            if ((np.linalg.norm(g(lam + delta / 2**p)) >= np.linalg.norm(g(lam))) and p == pmax):
+                p = 0
 
         # Update des Vektors Lambda
         lam = lam + delta / 2**p
