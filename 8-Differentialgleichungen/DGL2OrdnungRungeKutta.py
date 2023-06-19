@@ -40,5 +40,11 @@ plt.plot(x, y[1, :], label="y'")
 plt.grid()
 plt.legend()
 plt.show()
+
+i = np.where(y[0, :] == max(y[0, :]))
+print(i)  # shows where max
+print("Bremsweg -->", y[0, i[0][0]])
+print("Zeit -->", x[i[0][0]])
+print("Geschwindigkeit -->", y[1, i[0][0]])
 # Bremsweg --> 810
 # Zeit --> 17
