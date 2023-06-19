@@ -1,4 +1,5 @@
 import numpy as np
+import sympy as sp
 
 verbose = True
 verboseprint = print if verbose else lambda *a, **k: None
@@ -25,4 +26,5 @@ x = np.array([0, 2500, 5000, 10000])
 y = np.array([1013, 747, 540, 226])
 
 y_int = lagrange_int(x, y, 3750)
+print("Lösung: ")
 print(y_int)
